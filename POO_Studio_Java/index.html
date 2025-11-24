@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POO Studio Java</title>
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --bg-sidebar: #161b22;
+            --accent: #58a6ff;
+            --accent-hover: #79c0ff;
+            --text-main: #c9d1d9;
+            --text-header: #f0f6fc;
+            --border: #30363d;
+            --terminal-bg: #0a0d10;
+            --card-bg: #21262d;
+            --success: #3fb950;
+            --error: #f85149;
+            --warning: #d29922;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            overflow: hidden;
+        }
+        
+        aside {
+            width: 280px;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .sidebar-header {
+            padding: 18px 20px;
+            font-weight: 700;
+            color: var(--text-header);
+            border-bottom: 1px solid var(--border);
+            font-size: 1.1rem;
+            background: rgba(88, 166, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sidebar-header::before {
+            content: "J";
+            font-size: 1.3rem;
+            color: var(--accent);
+        }
+        
+        .menu-scroll {
+            overflow-y: auto;
+            flex: 1;
+            padding: 10px 0;
+        }
+        
+        .category {
+            padding: 15px 20px 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #8b949e;
+            margin-top: 5px;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-btn {
+            display: flex;
+            width: 100%;
+            padding: 10px 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-btn::before {
+            content: ">";
+            font-size: 0.8rem;
+            color: #484f58;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(88, 166, 255, 0.1);
+            color: var(--accent);
+        }
+        
+        .nav-btn:hover::before {
+            color: var(--accent);
+        }
+        
+        .nav-btn.active {
+            background: rgba(88, 166, 255, 0.15);
+            color: var(--accent);
+            border-left: 3px solid var(--accent);
+        }
+        
+        .nav-btn.active::before {
+            content: ">>";
+            color: var(--accent);
+        }
+        
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+        }
+        
+        header {
+            padding: 15px 25px;
+            background: var(--bg-dark);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        h2 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-header);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2::before {
+            content: "J";
+            font-size: 1rem;
+            color: var(--accent);
+        }
+        
+        .workspace {
+            padding: 25px;
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            color: var(--accent);
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            background: rgba(1, 4, 9, 0.5);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-family: inherit;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
+        }
+        
+        button.run {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 8px rgba(88, 166, 255, 0.3);
+        }
+        
+        button.run:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(88, 166, 255, 0.4);
+        }
+        
+        button.run:active {
+            transform: translateY(0);
+        }
+        
+        .terminal-window {
+            background: var(--terminal-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 200px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+        
+        .term-header {
+            background: var(--bg-sidebar);
+            padding: 12px 18px;
+            font-size: 0.85rem;
+            border-bottom: 1px solid var(--border);
+            color: #8b949e;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .term-header::before {
+            content: ">";
+            color: var(--success);
+        }
+        
+        #output {
+            padding: 18px;
+            font-family: ui-monospace, SFMono-Regular, 'SF Mono', Consolas, 'Liberation Mono', Menlo, monospace;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            flex: 1;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+        
+        .success {
+            color: var(--success);
+            font-weight: 600;
+        }
+        
+        .error {
+            color: var(--error);
+            font-weight: 600;
+        }
+        
+        .warning {
+            color: var(--warning);
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-sidebar);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #484f58;
+        }
+        
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #8b949e;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+        }
+        
+        .status-dot.offline {
+            background: var(--error);
+        }
+        
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #8b949e;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+    </style>
+</head>
+<body>
+
+<aside>
+    <div class="sidebar-header">JAVA POO STUDIO</div>
+    <div class="menu-scroll" id="menu"></div>
+</aside>
+
+<main>
+    <header>
+        <h2 id="class-title">Selecione um arquivo</h2>
+        <div class="status">
+            <div class="status-dot" id="status-dot"></div>
+            <span id="status-text">Conectado</span>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <div class="card" id="input-card" style="display:none">
+            <div class="input-grid" id="inputs"></div>
+            <button class="run" onclick="runCode()">
+                <span>></span> Executar Classe
+            </button>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+            <div class="empty-state-icon">J</div>
+            <h3>POO Studio Java</h3>
+            <p>Selecione uma classe Java no menu lateral para começar</p>
+        </div>
+
+        <div class="terminal-window">
+            <div class="term-header">TERMINAL</div>
+            <div id="output">// Sistema inicializado. Pronto para executar classes Java.</div>
+        </div>
+    </div>
+</main>
+
+<script>
+    const formConfig = {
+        "Pessoa": [ {l:"Nome", t:"text"}, {l:"Idade", t:"number"} ],
+        "Cachorro": [ {l:"Nome", t:"text"}, {l:"Raça", t:"text"} ],
+        "Produto": [ {l:"Nome", t:"text"}, {l:"Preço", t:"number"}, {l:"Quantidade", t:"number"} ],
+        "Livro": [ {l:"Título", t:"text"}, {l:"Autor", t:"text"} ],
+        "Carro": [ {l:"Modelo", t:"text"}, {l:"Ano", t:"number"}, {l:"Ação (Acelerar/Frear)", t:"text"} ],
+        "Circulo": [ {l:"Raio", t:"number"} ],
+        "Retangulo": [ {l:"Base", t:"number"}, {l:"Altura", t:"number"} ],
+        "Funcionario": [ {l:"Nome", t:"text"}, {l:"Cargo", t:"text"}, {l:"Salário", t:"number"}, {l:"% Aumento", t:"number"} ],
+        
+        "ContaBancaria": [ {l:"Titular", t:"text"}, {l:"Depósito", t:"number"}, {l:"Saque", t:"number"} ],
+        "Aluno": [ {l:"Nome", t:"text"}, {l:"Nota 1", t:"number"}, {l:"Nota 2", t:"number"} ],
+        "Temperatura": [ {l:"Celsius", t:"number"} ],
+        "Cliente": [ {l:"CPF (apenas números)", t:"text"} ],
+        "Estoque": [ {l:"Qtd Atual", t:"number"}, {l:"Mínimo", t:"number"}, {l:"Ajuste (+/-)", t:"number"} ],
+        "Data": [ {l:"Dia", t:"number"}, {l:"Mês", t:"number"}, {l:"Ano", t:"number"} ],
+        "FuncionarioBeneficios": [ {l:"Salário Base", t:"number"}, {l:"Vale Transp? (true/false)", t:"text"}, {l:"Vale Alim? (true/false)", t:"text"} ],
+        
+        "Animal": [ {l:"Nome", t:"text"}, {l:"Tipo", t:"text"}, {l:"Anos passados", t:"number"} ],
+        "Calculadora": [ {l:"Número A", t:"number"}, {l:"Número B", t:"number"} ],
+        "NotaEscolar": [ {l:"Nota Final", t:"number"} ],
+        "ContadorSimples": [ {l:"Incrementos", t:"number"}, {l:"Decrementos", t:"number"} ],
+        "Lampada": [ {l:"Potência (W)", t:"number"}, {l:"Estado (Ligar/Desligar)", t:"text"} ],
+        "QuizTeorico": [ {l:"Questão (26, 27 ou 28)", t:"number"} ],
+        "ProdutoCorrigido": [],
+        
+        "Hora": [ {l:"Hora", t:"number"}, {l:"Minuto", t:"number"}, {l:"Segundo", t:"number"} ],
+        "Termometro": [ {l:"Celsius", t:"number"} ],
+        "Estudante": [ {l:"Nome", t:"text"}, {l:"Nota 1", t:"number"}, {l:"Nota 2", t:"number"} ],
+        "ItemCompra": [ {l:"Produto", t:"text"}, {l:"Qtd", t:"number"}, {l:"Preço Unit.", t:"number"} ],
+        "Ponto2D": [ {l:"X", t:"number"}, {l:"Y", t:"number"} ],
+        
+        "Jogo": [ {l:"Nickname", t:"text"}, {l:"Pontos ganhos", t:"number"} ],
+        "Vendedor": [ {l:"Nome", t:"text"}, {l:"Salário Base", t:"number"}, {l:"Vendas Totais", t:"number"} ],
+        "Tamagotchi": [ {l:"Nome", t:"text"}, {l:"Qtd Comida", t:"number"}, {l:"Qtd Brincadeira", t:"number"} ],
+        "Cofre": [ {l:"Dono", t:"text"}, {l:"Meta", t:"number"}, {l:"Depósito Inicial", t:"number"} ],
+        "Turma": [ {l:"Disciplina", t:"text"}, {l:"Professor", t:"text"}, {l:"Qtd Alunos", t:"number"} ]
+    };
+
+    const menuData = [
+        { cat: "Básico", files: ["Pessoa", "Cachorro", "Produto", "Livro", "Carro", "Circulo", "Retangulo", "Funcionario"] },
+        { cat: "Intermediário", files: ["ContaBancaria", "Aluno", "Temperatura", "Cliente", "Estoque", "Data", "FuncionarioBeneficios"] },
+        { cat: "Avançado", files: ["Animal", "Calculadora", "NotaEscolar", "ContadorSimples", "Lampada", "QuizTeorico", "ProdutoCorrigido"] },
+        { cat: "Integrado", files: ["Hora", "Termometro", "Estudante", "ItemCompra", "Ponto2D"] },
+        { cat: "Desafios", files: ["Jogo", "Vendedor", "Tamagotchi", "Cofre", "Turma"] }
+    ];
+
+    const menuEl = document.getElementById('menu');
+    const emptyStateEl = document.getElementById('empty-state');
+    let activeClass = "";
+
+    menuData.forEach(group => {
+        const cat = document.createElement('div');
+        cat.className = 'category';
+        cat.innerText = group.cat;
+        menuEl.appendChild(cat);
+        
+        group.files.forEach(f => {
+            const btn = document.createElement('button');
+            btn.className = 'nav-btn';
+            btn.innerText = f + ".java";
+            btn.onclick = () => selectClass(f, btn);
+            menuEl.appendChild(btn);
+        });
+    });
+
+    function selectClass(cls, btn) {
+        activeClass = cls;
+        document.getElementById('class-title').innerText = cls + ".java";
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        const inputsDiv = document.getElementById('inputs');
+        const card = document.getElementById('input-card');
+        inputsDiv.innerHTML = "";
+        card.style.display = 'block';
+        emptyStateEl.style.display = 'none';
+        
+        const fields = formConfig[cls] || [];
+        if(fields.length === 0) {
+            inputsDiv.innerHTML = "<div style='color:#8b949e; font-size:0.9rem; padding:10px;'>Esta classe executa sem parâmetros externos.</div>";
+        } else {
+            fields.forEach((field, idx) => {
+                inputsDiv.innerHTML += `
+                    <div class="form-group">
+                        <label>${field.l}</label>
+                        <input type="${field.t}" id="arg${idx}" placeholder="Digite o valor...">
+                    </div>`;
+            });
+        }
+        document.getElementById('output').innerText = "// Pronto para compilar e executar " + cls + ".java";
+    }
+
+    async function runCode() {
+        const out = document.getElementById('output');
+        const statusDot = document.getElementById('status-dot');
+        const statusText = document.getElementById('status-text');
+        
+        out.innerText = "> Compilando " + activeClass + ".java...";
+        statusDot.classList.add('offline');
+        statusText.textContent = "Executando...";
+        
+        const inputs = document.getElementById('inputs').querySelectorAll('input');
+        let args = [];
+        inputs.forEach(i => args.push(i.value));
+        
+        try {
+            const resp = await fetch(`/run?file=${activeClass}&args=${encodeURIComponent(args.join(","))}`);
+            const data = await resp.json();
+            
+            if(data.success) {
+                out.innerHTML = "<span class='success'>BUILD SUCCESS</span>\n\n" + data.output;
+            } else {
+                out.innerHTML = "<span class='error'>BUILD FAILED</span>\n\n" + data.error;
+            }
+            
+            statusDot.classList.remove('offline');
+            statusText.textContent = "Conectado";
+        } catch(e) {
+            out.innerHTML = "<span class='error'>Erro de conexão com o servidor local.</span>";
+            statusDot.classList.add('offline');
+            statusText.textContent = "Desconectado";
+        }
+    }
+
+    document.getElementById('status-dot').classList.remove('offline');
+</script>
+</body>
+</html>
